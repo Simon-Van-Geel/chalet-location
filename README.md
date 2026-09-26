@@ -37,6 +37,11 @@ Pour démarrer stripe :
 ```bash
 stripe listen --forward-to http://127.0.0.1:8000/api/webhook/stripe
 ```
+Pour tester la validation automatique des paiements en local sans avoir besoin de vous connecter à mon compte Stripe, veuillez ouvrir un terminal et lancer la commande suivante :
+```bash
+stripe listen --api-key sk_test_51TNZeGKDluN1fbgqNs9L1YE5sEIH9gFy8eMdscxM2B2hhgmvWQP1Y2bbfuRNZ0Q5gxzf7Bw5kRvPY0NA2uVcJA8C00cBO3CzLS --forward-to http://127.0.0.1:8000/api/webhook/stripe
+```
+
 ## 3. Compte administrateur
 Espace Administrateur (Propriétaire) :
 

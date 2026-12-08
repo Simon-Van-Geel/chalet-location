@@ -5,11 +5,11 @@
 {% block body %}
 
     <section class="position-relative d-flex align-items-center justify-content-center"
-             style="height: 80vh; background: linear-gradient(rgba(34, 58, 44, 0.4), rgba(34, 58, 44, 0.4)), url('{{ asset ('images/imageChalet1.png') }}'); background-size: cover; background-position: center; background-attachment: fixed;">
+             style="height: 80vh; background: linear-gradient(rgba(34, 58, 44, 0.4), rgba(34, 58, 44, 0.4)), url('{{ asset('images/imageChalet.png') }}'); background-size: cover; background-position: top; background-attachment: fixed;">
         <div class="text-center text-white px-3">
             <p class="text-uppercase tracking-widest mb-2" style="letter-spacing: 3px; font-size: 0.9rem;">Massif des Vosges</p>
             <h1 class="display-2 fw-normal mb-4" style="color: white;">Refuge Naturel</h1>
-            <a href="#logements" class="btn btn-vosges mt-3">Découvrir le chalet</a>
+            <a href="#logements" class="btn btn-vosges mt-3" style="color: white;">Découvrir le chalet</a>
         </div>
     </section>
 
@@ -21,80 +21,191 @@
         </p>
     </section>
 
-    <section class="container my-5">
-        <h2 class="text-center mb-4" style="color: var(--vosges-sapin);">Découvrez le chalet en images</h2>
+    <section id="galerie" class="py-5" style="background-color: rgba(156, 111, 68, 0.05);">
+        <div class="container my-4">
+            <div class="text-center mb-5">
+                <span class="text-uppercase fw-bold" style="color: var(--vosges-bois); letter-spacing: 2px; font-size: 0.85rem;">Visite Virtuelle</span>
+                <h2 class="mt-2" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">Découvrez le chalet en images</h2>
+            </div>
 
-        <div class="row g-4 justify-content-center">
-            {# On boucle sur le tableau d'images envoyé par le contrôleur #}
-            {% for image in images %}
-                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                    <div class="card border-0 shadow-sm h-100">
-                        {# On utilise asset() pour générer le bon chemin vers le dossier public #}
-                        <img src="{{ asset('uploads/gallery/' ~ image.fileName) }}"
-                             alt="{{ image.altText }}"
-                             class="card-img-top rounded"
-                             style="height: 200px; object-fit: cover;">
+            {# 1. TRI DES IMAGES PAR CATÉGORIE #}
+            {# NB: Si la propriété dans ton entité Image s'appelle autrement que "floor", adapte "img.floor" (ex: img.floorId) #}
+            {% set categories = [
+                { id: 'global', name: 'Tout le Chalet', images: images|filter(img => img.floor is null), active: true },
+                { id: 'rdc', name: 'Rez-de-chaussée', images: images|filter(img => img.floor is not null and img.floor.id == 1), active: false },
+                { id: 'etage', name: '1er Étage', images: images|filter(img => img.floor is not null and img.floor.id == 2), active: false }
+            ] %}
+
+            {# 2. LES ONGLETS (FILTRES) #}
+            <ul class="nav nav-pills justify-content-center mb-5 gap-3" id="gallery-tabs" role="tablist">
+                {% for cat in categories %}
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-4 py-2 fw-bold {% if cat.active %}active{% endif %}"
+                                id="tab-{{ cat.id }}"
+                                data-bs-toggle="pill"
+                                data-bs-target="#content-{{ cat.id }}"
+                                type="button" role="tab"
+                                style="border-radius: 30px; border: 1px solid var(--vosges-sapin); transition: all 0.3s; {% if not cat.active %}color: var(--vosges-sapin);{% else %}background-color: var(--vosges-sapin); color: white;{% endif %}"
+                                onclick="this.style.backgroundColor='var(--vosges-sapin)'; this.style.color='white';">
+                            {{ cat.name }}
+                        </button>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            {# 3. L'AFFICHAGE DES GRILLES DE PHOTOS #}
+            <div class="tab-content" id="gallery-content">
+                {% for cat in categories %}
+                    <div class="tab-pane fade {% if cat.active %}show active{% endif %}" id="content-{{ cat.id }}" role="tabpanel">
+
+                        {% if cat.images|length > 0 %}
+                            <div class="row g-4">
+                                {% for image in cat.images|slice(0, 8) %}
+                                    <div class="col-12 col-md-6 col-lg-3">
+                                        <div class="gallery-card" data-bs-toggle="modal" data-bs-target="#modal-{{ cat.id }}">
+                                            <img src="{{ asset('uploads/gallery/' ~ image.fileName) }}" class="gallery-img w-100" style="height: 250px; object-fit: cover; border-radius: 8px; cursor: pointer;" alt="{{ image.altText }}">
+                                            <div class="gallery-overlay">
+                                                <i class="bi bi-zoom-in fs-1"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% if cat.images|length > 8 %}
+                                <div class="text-center mt-5">
+                                    <button class="btn btn-outline-dark px-5 py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#modal-{{ cat.id }}" style="border-color: var(--vosges-sapin); color: var(--vosges-sapin);">
+                                        Voir les {{ cat.images|length }} photos
+                                    </button>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="p-5 text-center bg-white rounded shadow-sm border">
+                                <p class="text-muted fs-5 mb-0">Les photos de cet espace arrivent bientôt !</p>
+                            </div>
+
+                        {% endif %}
+
                     </div>
-                </div>
-            {% else %}
-                {# Ce message s'affiche automatiquement si le tableau d'images est vide #}
-                <div class="col-12 text-center">
-                    <p class="text-muted">Les photos du chalet arrivent très bientôt !</p>
-                </div>
-            {% endfor %}
+                {% endfor %}
+            </div>
+
         </div>
     </section>
 
-    <section id="disponibilites" class="py-5 mt-5" style="background-color: var(--vosges-sapin); color: white;">
+    {# 4. LES MODALES (CARROUSELS INDÉPENDANTS) #}
+    {% for cat in categories %}
+        {% if cat.images|length > 0 %}
+            <div class="modal fade" id="modal-{{ cat.id }}" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-xl modal-dialog-centered">
+                    <div class="modal-content bg-transparent border-0">
+                        <div class="modal-header border-0 justify-content-end pb-0 position-absolute w-100" style="z-index: 1055;">
+                            <button type="button" class="btn-close btn-close-white fs-4 m-3" data-bs-dismiss="modal" aria-label="Close" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));"></button>
+                        </div>
+
+                        <div class="modal-body p-0">
+                            <div id="carousel-{{ cat.id }}" class="carousel slide" data-bs-ride="carousel">
+
+                                <div class="carousel-indicators mb-0">
+                                    {% for image in cat.images %}
+                                        <button type="button" data-bs-target="#carousel-{{ cat.id }}" data-bs-slide-to="{{ loop.index0 }}" {% if loop.first %}class="active"{% endif %}></button>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="carousel-inner rounded shadow-lg bg-dark">
+                                    {% for image in cat.images %}
+                                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                            <img src="{{ asset('uploads/gallery/' ~ image.fileName) }}" class="d-block w-100" alt="{{ image.altText }}" style="height: 80vh; object-fit: contain;">
+                                        </div>
+                                    {% endfor %}
+                                </div>
+
+                                {% if cat.images|length > 1 %}
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#carousel-{{ cat.id }}" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" style="width: 3rem; height: 3rem;"></span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#carousel-{{ cat.id }}" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" style="width: 3rem; height: 3rem;"></span>
+                                    </button>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <section id="disponibilites" class="py-5" style="background-color: var(--vosges-sapin); color: white;">
         <div class="container text-center py-5">
             <h2 class="mb-4" style="color: var(--vosges-brume);">Vérifier les disponibilités</h2>
             <p class="mb-5" style="color: rgba(255,255,255,0.7);">Sélectionnez vos dates pour un devis instantané.</p>
 
-            <div {{ vue_component('BookingCalendar') }}
+            <div {{ vue_component('BookingCalendar', { 'isLoggedIn': app.user ? true : false }) }}
                 class="mx-auto"
                 style="max-width: 800px;">
 
                 <div class="text-center py-4">
                     <div class="spinner-border text-light" role="status"></div>
-                    <p class="mt-2 text+-white-50">Chargement de l'outil de réservation...</p>
+                    <p class="mt-2 text-white-50">Chargement de l'outil de réservation...</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="logements" class="container py-5">
+    <section id="logements" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <span class="text-uppercase fw-bold" style="color: var(--vosges-bois); letter-spacing: 2px; font-size: 0.85rem;">Nos Espaces</span>
+            <h2 class="mt-2" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">Choisissez votre confort</h2>
+        </div>
+
         <div class="row g-5">
             {% for floor in floors %}
-                <div class="col-md-6">
-                    <div class="card-logement">
-                        <div class="img-wrapper mb-4">
-                            <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?w=800&auto=format&fit=crop"
+                <div class="col-md-6 d-flex">
+                    <div class="card-logement w-100">
+
+                        <div class="img-wrapper">
+                            {% set imagePath = loop.first ? 'images/imageChalet2.jpg' : 'images/imageChalet3.jpg' %}
+
+                            <img src="{{ asset(imagePath) }}"
                                  class="img-fluid w-100"
                                  alt="{{ floor.name }}"
-                                 style="height: 400px; object-fit: cover;">
+                                 style="height: 350px; object-fit: cover; object-position: center 20%;">
+
+                            <div class="position-absolute top-0 end-0 m-3 px-3 py-2 bg-white rounded-pill shadow-sm text-dark fw-bold" style="font-size: 0.8rem; letter-spacing: 1px;">
+                                <i class="bi bi-people-fill me-1" style="color: var(--vosges-bois);"></i> Jusqu'à {{ floor.capacity }} pers.
+                            </div>
                         </div>
 
-                        <div class="d-flex justify-content-between align-items-baseline mb-2">
-                            <h3 class="mb-0">{{ floor.name }}</h3>
-                            <span class="fs-5" style="color: var(--vosges-bois); font-family: 'Playfair Display', serif;">{{ floor.basePrice }}€ <span class="fs-6 text-muted">/ nuit</span></span>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-baseline mb-3">
+                                <h3 class="mb-0" style="color: var(--vosges-sapin);">{{ floor.name }}</h3>
+                                <span class="fs-4" style="color: var(--vosges-bois); font-family: 'Playfair Display', serif;">
+                                    {{ floor.basePrice }}€ <span class="fs-6 text-muted fw-normal" style="font-family: 'Lato', sans-serif;">/ nuit</span>
+                                </span>
+                            </div>
+
+                            <p class="text-muted mb-4 flex-grow-1" style="line-height: 1.7;">{{ floor.description }}</p>
+
+                            <div class="border-top pt-4 text-center mt-auto">
+                                <a href="#disponibilites" class="btn btn-outline-dark w-100 py-2 fw-bold transition-all" style="border-color: var(--vosges-bois); color: var(--vosges-bois); text-transform: uppercase; letter-spacing: 1px;" onmouseover="this.style.backgroundColor='var(--vosges-bois)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--vosges-bois)';">
+                                    Vérifier les disponibilités
+                                </a>
+                            </div>
                         </div>
 
-                        <p class="text-muted mb-4">{{ floor.description }}</p>
-
-                        <div class="d-flex justify-content-between align-items-center border-top pt-3">
-                            <span class="text-uppercase text-muted" style="font-size: 0.8rem; letter-spacing: 1px;">
-                                <i class="bi bi-people me-2"></i>Jusqu'à {{ floor.capacity }} pers.
-                            </span>
-                            <a href="#" class="btn btn-vosges" style="padding: 8px 20px; font-size: 0.75rem;">Réserver</a>
-                        </div>
                     </div>
                 </div>
             {% else %}
                 <div class="col-12 text-center">
-                    <p class="fs-4">Le catalogue est en cours de mise à jour.</p>
+                    <p class="fs-4 text-muted">Le catalogue est en cours de mise à jour.</p>
                 </div>
             {% endfor %}
         </div>
+    </section>
+
+    <section id="avis" class="py-5" style="background-color: rgba(156, 111, 68, 0.05);">
+        <div {{ vue_component('ClientReviews', { 'isLoggedIn': app.user ? true : false }) }}></div>
     </section>
 
 {% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Règlement Intérieur | Chalet Gérardmer{% endblock %}
+
+{% block body %}
+    <div class="bg-light py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}" style="color: var(--vosges-bois);">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Règlement intérieur</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 bg-white p-4 p-md-5 rounded shadow-sm border" style="color: var(--vosges-roche);">
+
+                <div class="text-center mb-5">
+                    <h1 class="display-6 fw-bold" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">
+                        Règlement Intérieur
+                    </h1>
+                    <hr style="border-color: var(--vosges-bois); opacity: 0.3; width: 100px; margin: 1.5rem auto;">
+                    <p class="text-muted">Afin de garantir un séjour agréable pour tous, nous vous invitons à prendre connaissance de nos règles de vie.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-clock me-2"></i> 1. Arrivées et Départs</h4>
+                    <p>Les arrivées se font à partir de <strong>16h00</strong>. Les départs doivent s'effectuer avant <strong>10h00</strong> le jour prévu afin de nous laisser le temps de préparer le chalet pour les prochains voyageurs.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-people me-2"></i> 2. Capacité d'accueil</h4>
+                    <p>La capacité maximale de la formule réservée doit être strictement respectée. Toute personne supplémentaire non déclarée lors de la réservation pourra entraîner un supplément ou l'annulation du séjour.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-no-smoking me-2"></i> 3. Tabac et Fêtes</h4>
+                    <p>L'intérieur du chalet est strictement <strong>non-fumeur</strong>. Des cendriers sont à votre disposition à l'extérieur.<br>
+                        Le chalet se trouvant dans un environnement calme, les fêtes et soirées bruyantes ne sont pas autorisées pour le respect du voisinage.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-shield-lock me-2"></i> 4. Caution</h4>
+                    <p>Une caution est demandée lors de la réservation. Celle-ci vous sera restituée intégralement quelques jours après votre départ, sous réserve qu'aucune dégradation ne soit constatée sur place et que les lieux soient rendus dans un état de propreté convenable.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-trash me-2"></i> 5. Ménage et Déchets</h4>
+                    <p>Même si un forfait ménage est inclus, nous vous demandons de vider vos poubelles, de nettoyer la vaisselle et de ranger la cuisine avant votre départ.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

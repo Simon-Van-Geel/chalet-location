@@ -36,8 +36,8 @@ return [
         'type' => 'css',
     ],
     'vue' => [
-        'path' => './assets/vendor/vue.esm-browser.js',
-        'entrypoint' => false,
+        'version' => '3.5.25',
+        'package_specifier' => 'vue/dist/vue.esm-browser.js',
     ],
     /*'@vue/runtime-dom' => [
         'version' => '3.5.25',

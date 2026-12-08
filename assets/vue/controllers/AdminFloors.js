@@ -82,7 +82,7 @@ export default defineComponent({
     template: `
         <div class="bg-white p-4 rounded border shadow-sm">
             <h3 class="mb-4" style="color: var(--vosges-roche);">
-                <i class="bi bi-house-door me-2"></i> Formules de Location (Étages)
+                </i> Formules de Location (Étages)
             </h3>
 
             <p class="text-muted mb-4">

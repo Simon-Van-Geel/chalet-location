@@ -26,6 +26,9 @@ class Floor
     #[ORM\Column]
     private ?float $basePrice = null;
 
+    #[ORM\Column(nullable: true)]
+    private ?float $deposit = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -75,6 +78,18 @@ class Floor
     public function setBasePrice(float $basePrice): static
     {
         $this->basePrice = $basePrice;
+
+        return $this;
+    }
+
+    public function getDeposit(): ?float
+    {
+        return $this->deposit;
+    }
+
+    public function setDeposit(?float $deposit): static
+    {
+        $this->deposit = $deposit;
 
         return $this;
     }

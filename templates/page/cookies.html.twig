@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de confidentialité | Chalet Gérardmer{% endblock %}
+
+{% block body %}
+    <div class="bg-light py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}" style="color: var(--vosges-bois);">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Politique des cookies & données</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 bg-white p-4 p-md-5 rounded shadow-sm border" style="color: var(--vosges-roche);">
+
+                <div class="text-center mb-5">
+                    <h1 class="display-6 fw-bold" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">
+                        Confidentialité & Cookies
+                    </h1>
+                    <hr style="border-color: var(--vosges-bois); opacity: 0.3; width: 100px; margin: 1.5rem auto;">
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-cookie me-2"></i> 1. Utilisation des Cookies</h4>
+                    <p>Notre site utilise uniquement des cookies <strong>strictement nécessaires (techniques)</strong>. Ils servent à :</p>
+                    <ul>
+                        <li>Maintenir votre session active si vous vous connectez à votre espace client.</li>
+                        <li>Mémoriser le fait que vous avez fermé le bandeau d'information des cookies.</li>
+                    </ul>
+                    <p class="text-muted small">Nous n'utilisons aucun cookie de ciblage publicitaire ni de revente de données.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-person-lines-fill me-2"></i> 2. Vos données personnelles</h4>
+                    <p>Les informations collectées lors de votre réservation (nom, prénom, email, téléphone) sont utilisées <strong>uniquement pour la gestion de votre séjour</strong> et la communication avec vous. Elles ne seront jamais revendues à des tiers.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-file-earmark-lock me-2"></i> 3. Sécurité de vos paiements</h4>
+                    <p>Nous ne stockons aucune information bancaire sur nos serveurs. Toutes les transactions par carte bancaire sont entièrement sécurisées et traitées par la plateforme externe Stripe.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-person-check me-2"></i> 4. Vos droits (RGPD)</h4>
+                    <p>Conformément à la réglementation européenne, vous disposez d'un droit d'accès, de modification et de suppression de vos données personnelles. Vous pouvez exercer ce droit à tout moment en nous contactant via le formulaire de contact du site.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

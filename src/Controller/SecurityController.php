@@ -29,4 +29,26 @@ class SecurityController extends AbstractController
     {
         throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
     }
+
+    #[Route('/inscription', name: 'app_inscription', methods: ['GET'])]
+    public function index(): Response
+    {
+        // Cette méthode se contente d'afficher le template Twig
+        return $this->render('security/inscription.html.twig');
+    }
+
+    #[Route('/mot-de-passe-oublie', name: 'app_forgot_password_page', methods: ['GET'])]
+    public function forgotPasswordPage(): \Symfony\Component\HttpFoundation\Response
+    {
+        // On renvoie vers un template Twig qui va charger Vue.js
+        return $this->render('security/forgot_password.html.twig');
+    }
+
+    #[Route('/nouveau-mot-de-passe', name: 'app_new_password_page', methods: ['GET'])]
+    public function newPasswordPage(): \Symfony\Component\HttpFoundation\Response
+    {
+        // On utilise exactement le même template, car ton composant Vue.js est intelligent
+        // et lira l'URL pour changer l'affichage tout seul !
+        return $this->render('security/forgot_password.html.twig');
+    }
 }

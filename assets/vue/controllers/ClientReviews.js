@@ -1,4 +1,4 @@
-import { defineComponent, ref, onMounted } from 'vue';
+import { defineComponent, ref, onMounted, computed } from 'vue';
 
 export default defineComponent({
     props: {
@@ -11,6 +11,9 @@ export default defineComponent({
     setup(props) {
         const reviews = ref([]);
         const isLoading = ref(true);
+
+        // Limite d'affichage pour le bouton "Voir plus"
+        const displayLimit = ref(6);
 
         // Pour le nouveau formulaire
         const newReview = ref({ rating: 5, comment: '' });
@@ -29,6 +32,16 @@ export default defineComponent({
             } finally {
                 isLoading.value = false;
             }
+        };
+
+        // Calcul dynamique des avis à afficher
+        const displayedReviews = computed(() => {
+            return reviews.value.slice(0, displayLimit.value);
+        });
+
+        // Fonction pour ajouter 6 avis de plus à l'écran
+        const loadMore = () => {
+            displayLimit.value += 6;
         };
 
         const submitReviewForm = async () => {
@@ -76,7 +89,8 @@ export default defineComponent({
         return {
             reviews, isLoading, props,
             newReview, isSubmitting, submitMessage, submitError,
-            submitReviewForm, setRating
+            submitReviewForm, setRating,
+            displayedReviews, loadMore, displayLimit // Ajout des nouvelles variables/fonctions
         };
     },
 
@@ -94,20 +108,30 @@ export default defineComponent({
                 Soyez le premier à laisser un avis après votre séjour au Chalet !
             </div>
 
-            <div v-else class="row g-4 mb-5">
-                <div v-for="review in reviews" :key="review.id" class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm p-3" style="border-radius: 12px; background-color: var(--vosges-brume);">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0 fw-bold" style="color: var(--vosges-sapin);">{{ review.authorName }}</h5>
-                            <small class="text-muted">{{ review.date }}</small>
+            <div v-else>
+                <!-- On utilise displayedReviews au lieu de reviews -->
+                <div class="row g-4 mb-4">
+                    <div v-for="review in displayedReviews" :key="review.id" class="col-md-6 col-lg-4">
+                        <div class="card h-100 border-0 shadow-sm p-3" style="border-radius: 12px; background-color: var(--vosges-brume);">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="mb-0 fw-bold" style="color: var(--vosges-sapin);">{{ review.authorName }}</h5>
+                                <small class="text-muted">{{ review.date }}</small>
+                            </div>
+                            <div class="mb-2" style="color: #ffc107;">
+                                <i v-for="i in 5" :key="i" class="bi" :class="i <= review.rating ? 'bi-star-fill' : 'bi-star'"></i>
+                            </div>
+                            <p class="card-text text-muted fst-italic flex-grow-1" style="font-size: 0.95rem;">
+                                "{{ review.comment }}"
+                            </p>
                         </div>
-                        <div class="mb-2" style="color: #ffc107;">
-                            <i v-for="i in 5" :key="i" class="bi" :class="i <= review.rating ? 'bi-star-fill' : 'bi-star'"></i>
-                        </div>
-                        <p class="card-text text-muted fst-italic flex-grow-1" style="font-size: 0.95rem;">
-                            "{{ review.comment }}"
-                        </p>
                     </div>
+                </div>
+
+                <!-- Le bouton Voir plus apparaît seulement s'il reste des avis à afficher -->
+                <div v-if="displayLimit < reviews.length" class="text-center mb-5">
+                    <button @click="loadMore" class="btn btn-outline-dark px-4 py-2 fw-bold" style="border-color: var(--vosges-sapin); color: var(--vosges-sapin); border-radius: 30px; transition: all 0.3s;" onmouseover="this.style.backgroundColor='var(--vosges-sapin)'; this.style.color='white';" onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--vosges-sapin)';">
+                        Voir plus d'avis
+                    </button>
                 </div>
             </div>
 

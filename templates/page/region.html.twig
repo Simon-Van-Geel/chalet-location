@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Découvrir la région | Chalet Gérardmer{% endblock %}
+
+{% block body %}
+    <div class="bg-light py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}" style="color: var(--vosges-bois);">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">La Région</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div {{ vue_component('ActivitiesList') }}></div>
+
+{% endblock %}

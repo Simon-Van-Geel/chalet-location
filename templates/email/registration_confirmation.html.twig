@@ -1,0 +1,22 @@
+{# templates/email/registration_confirmation.html.twig #}
+{% extends 'email/layout.html.twig' %}
+
+{% block email_title %}Confirmez votre adresse email{% endblock %}
+
+{% block email_body %}
+    <h2 style="color: #223a2c; border-bottom: 1px solid #9c6f44; padding-bottom: 10px;">
+        Bienvenue, {{ user.firstName }} !
+    </h2>
+
+    <p>Merci d'avoir créé un compte sur notre site pour le Chalet Gérardmer.</p>
+
+    <p>Pour finaliser votre inscription et pouvoir effectuer vos réservations en toute sécurité, veuillez confirmer votre adresse email en cliquant sur le bouton ci-dessous :</p>
+
+    <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+        {# On garde ta classe btn-vosges qui doit être stylisée dans ton layout #}
+        <a href="{{ verificationUrl }}" class="btn-vosges" style="background-color: #9c6f44; color: #ffffff; text-decoration: none; padding: 14px 30px; border-radius: 6px; font-size: 16px; font-weight: bold; display: inline-block;">
+            Valider mon compte
+        </a>
+    </div>
+
+{% endblock %}

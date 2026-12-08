@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contrat de Location - Chalet Gérardmer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #333333;
+            line-height: 1.4;
+            margin: 30px;
+        }
+        h1 {
+            color: #223a2c;
+            text-align: center;
+            border-bottom: 2px solid #9c6f44;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+        h2 {
+            color: #9c6f44;
+            font-size: 16px;
+            margin-top: 20px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 5px;
+        }
+        h3 {
+            margin-top: 0;
+            color: #223a2c;
+            font-size: 14px;
+        }
+        .box {
+            background-color: #f9f9f9;
+            border-left: 4px solid #9c6f44;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        ul {
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .signature-area {
+            margin-top: 40px;
+            width: 100%;
+        }
+        .signature-box {
+            float: left;
+            width: 45%;
+        }
+        .signature-box-right {
+            float: right;
+            width: 45%;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Contrat de Location Saisonnière</h1>
+
+<div class="box">
+    <h3>Entre les soussignés :</h3>
+    <p>
+        <strong>Le Bailleur :</strong> Simon Van Geel (représentant le Chalet Gérardmer)<br>
+        <strong>Le Locataire :</strong> {{ user.lastName|upper }} {{ user.firstName|capitalize }}<br>
+        <strong>Email :</strong> {{ user.email }}
+    </p>
+</div>
+
+<h2>1. Durée de location</h2>
+<p>
+    La présente location est consentie pour un séjour débutant le <strong>{{ booking.startDate|date('d/m/Y') }}</strong> à partir de 16h00
+    et se terminant le <strong>{{ booking.endDate|date('d/m/Y') }}</strong> à 10h00 au plus tard.
+    En aucune manière la location ne pourra être reconduite sans l'accord préalable et écrit du bailleur.
+</p>
+
+<h2>2. Loyer et charges</h2>
+<p>
+    Le montant total du loyer est fixé à <strong>{{ booking.totalPrice }} €</strong>.
+</p>
+<p style="background-color: #fff8e1; border-left: 3px solid #ffc107; padding: 8px; font-weight: bold;">
+    Modalité de paiement : Le paiement complet du séjour (solde) doit impérativement être réglé au plus tard 7 jours avant le début du séjour, soit au plus tard le {{ booking.startDate|date_modify('-7 days')|date('d/m/Y') }}.
+</p>
+<p>
+    <strong>Charges supplémentaires :</strong> Les charges d'électricité ne sont pas comprises (facturées à 0,27 €/kWh).
+    Ces charges seront à régler en espèces à la fin du séjour ou seront déduites de votre caution.
+    Le ménage est compris dans la location. Les draps de lit ne sont pas fournis.
+</p>
+
+<h2>3. Dépôt de garantie (Caution)</h2>
+<p>
+    Un dépôt de garantie d'un montant de <strong>200 €</strong> est exigible avant l'arrivée.
+    Ce dépôt sera reversé dans les 15 jours qui suivent le départ si l'état des lieux de sortie ne constate aucun problème.
+    Si le dépôt de garantie est insuffisant pour régler les sommes dues par le locataire, celui-ci s'engage d'ores et déjà à régler les éventuels dépassements.
+</p>
+
+<h2>4. État des lieux et inventaire</h2>
+<p>
+    Un état des lieux et un inventaire sont établis contradictoirement par les parties lors de la remise et de la restitution des clés.
+    Ces documents servent de référence en cas de litige sur la restitution du dépôt de garantie.
+</p>
+
+<h2>5. Conditions générales et obligations du locataire</h2>
+<ul>
+    <li>Utiliser la chose louée en "bon père de famille".</li>
+    <li>Ne pas modifier les lieux, la décoration ou la disposition du mobilier.</li>
+    <li>Ne pas commettre de dégradations.</li>
+    <li>Ne pas dépasser la capacité maximale de personnes prévues pour le chalet.</li>
+    <li>Libérer les lieux le dernier jour et les restituer dans un état correct (en cas d'abus, un supplément ménage sera facturé).</li>
+    <li>Vérifier qu'il est couvert par une assurance couvrant les risques locatifs (villégiature).</li>
+</ul>
+
+<div class="signature-area">
+    <div class="signature-box">
+        <p><strong>Pour le Bailleur,</strong></p>
+        <p style="margin-top: 40px;"><em>Simon Van Geel</em></p>
+    </div>
+
+    <div class="signature-box-right">
+        <p><strong>Pour le Locataire,</strong></p>
+        <p style="margin-top: 40px;"><em>Lu et approuvé</em></p>
+    </div>
+</div>
+
+</body>
+</html>

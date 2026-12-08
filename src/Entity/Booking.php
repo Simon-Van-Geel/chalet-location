@@ -7,6 +7,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity(repositoryClass: BookingRepository::class)]
 class Booking
@@ -48,6 +49,25 @@ class Booking
     #[ORM\OneToMany(targetEntity: Payment::class, mappedBy: 'booking')]
     private Collection $payments;
 
+    /**
+     * @var Collection<int, Service>
+     */
+    #[ORM\ManyToMany(targetEntity: Service::class, inversedBy: 'bookings')]
+    private Collection $services;
+
+    #[ORM\Column(nullable: true)]
+    #[Groups(['booking:read'])]
+    private ?float $depositAmount = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $stripePaymentIntentId = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?float $cautionAmount = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $isCautionRefunded = null;
+
     public function __construct()
     {
         // Initialise la date de prise de commande automatiquement
@@ -56,6 +76,7 @@ class Booking
         $this->status = 'EN_ATTENTE';
         $this->bookingItems = new ArrayCollection();
         $this->payments = new ArrayCollection();
+        $this->services = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -191,6 +212,78 @@ class Booking
                 $payment->setBooking(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Service>
+     */
+    public function getServices(): Collection
+    {
+        return $this->services;
+    }
+
+    public function addService(Service $service): static
+    {
+        if (!$this->services->contains($service)) {
+            $this->services->add($service);
+        }
+
+        return $this;
+    }
+
+    public function removeService(Service $service): static
+    {
+        $this->services->removeElement($service);
+
+        return $this;
+    }
+
+    public function getDepositAmount(): ?float
+    {
+        return $this->depositAmount;
+    }
+
+    public function setDepositAmount(?float $depositAmount): static
+    {
+        $this->depositAmount = $depositAmount;
+
+        return $this;
+    }
+
+    public function getStripePaymentIntentId(): ?string
+    {
+        return $this->stripePaymentIntentId;
+    }
+
+    public function setStripePaymentIntentId(?string $stripePaymentIntentId): static
+    {
+        $this->stripePaymentIntentId = $stripePaymentIntentId;
+
+        return $this;
+    }
+
+    public function getCautionAmount(): ?float
+    {
+        return $this->cautionAmount;
+    }
+
+    public function setCautionAmount(?float $cautionAmount): static
+    {
+        $this->cautionAmount = $cautionAmount;
+
+        return $this;
+    }
+
+    public function isCautionRefunded(): ?bool
+    {
+        return $this->isCautionRefunded;
+    }
+
+    public function setIsCautionRefunded(?bool $isCautionRefunded): static
+    {
+        $this->isCautionRefunded = $isCautionRefunded;
 
         return $this;
     }

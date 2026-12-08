@@ -50,21 +50,78 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
     letter-spacing: 1px;
 }
 
+/* --- DESIGN DES CARTES LOGEMENTS --- */
 .card-logement {
-    background: transparent;
-    border: none;
-    border-radius: 0;
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
-.card-logement img {
-    border-radius: 0;
-    transition: transform 0.5s ease;
+.card-logement:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
 }
 
 .card-logement .img-wrapper {
+    position: relative;
     overflow: hidden;
 }
 
+.card-logement img {
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
 .card-logement:hover img {
-    transform: scale(1.03);
+    transform: scale(1.05);
+}
+
+.card-logement .card-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* --- DESIGN DE LA GALERIE MOSAÏQUE --- */
+.gallery-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    cursor: pointer;
+    position: relative;
+    height: 250px;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Couleur vert sapin avec 40% d'opacité */
+    background: rgba(34, 58, 44, 0.4);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.gallery-card:hover .gallery-overlay {
+    opacity: 1;
 }

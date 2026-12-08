@@ -9,49 +9,87 @@
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3 bg-white shadow-sm">
     <div class="container">
-        <a class="navbar-brand fw-bold fs-3" href="{{ path('app_home') }}">
-            Chalet Gérardmer
+
+        <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" href="{{ path('app_home') }}" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">
+            <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--vosges-bois);">
+                <path d="M12 3L4 11l2 2-4 4h20l-4-4 2-2z"/>
+                <path d="M12 21v-4"/>
+                <path d="M8 21h8"/>
+            </svg>
+            <span>Chalet <span style="color: var(--vosges-bois);">Gérardmer</span></span>
         </a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
             <i class="bi bi-list fs-1 text-dark"></i>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarContent">
-            <ul class="navbar-nav ms-auto align-items-center">
+        <div class="collapse navbar-collapse text-center" id="navbarContent">
 
+            <ul class="navbar-nav mx-auto gap-lg-3 py-3 py-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}#galerie">Galerie</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}#disponibilites">Réservation</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}#logements">Nos Espaces</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}#avis">Avis Clients</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_region') }}">La Région</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
+                </li>
+
+            </ul>
+
+            <ul class="navbar-nav align-items-center gap-2">
                 {% if app.user %}
-                    <li class="nav-item me-4">
-                        <span class="nav-link"><i class="bi bi-person me-1"></i> {{ app.user.firstName }}</span>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_user_dashboard') }}">Mes Réservations</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_contact') }}">Contact</a>
-                    </li>
-
                     {% if is_granted('ROLE_ADMIN') %}
-                        <li class="nav-item me-3">
+                        <li class="nav-item">
                             <a class="nav-link fw-bold" style="color: var(--vosges-bois);" href="{{ path('app_admin_dashboard') }}">Admin</a>
                         </li>
                     {% endif %}
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle fw-bold" href="#" id="navbarDropdownProfile" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color: var(--vosges-sapin);">
+                            <i class="bi bi-person-circle me-1"></i> {{ app.user.firstName }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2 text-center text-lg-start" aria-labelledby="navbarDropdownProfile">
+                            <li>
+                                <a class="dropdown-item py-2" href="{{ path('app_user_dashboard') }}">
+                                    <i class="bi bi-calendar-check me-2 text-muted"></i> Mes Réservations
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item py-2" href="{{ path('app_user_dashboard') }}?tab=profil">
+                                    <i class="bi bi-gear me-2 text-muted"></i> Mes Informations
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item py-2 text-danger" href="{{ path('app_logout') }}">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Déconnexion
+                                </a>
+                            </li>
+                        </ul>
                     </li>
 
                 {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ path('app_login') }}">Espace Client</a>
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <a class="btn text-white fw-bold px-4" style="background-color: var(--vosges-sapin); border-radius: 30px;" href="{{ path('app_login') }}">
+                            Espace Client
+                        </a>
                     </li>
                 {% endif %}
-
             </ul>
+
         </div>
     </div>
 </nav>
@@ -60,12 +98,51 @@
     {% block body %}{% endblock %}
 </div>
 
-<footer class="py-5 mt-5 border-top" style="background-color: var(--vosges-sapin); color: white;">
+<footer class="py-5" style="background-color: var(--vosges-sapin); color: white;">
     <div class="container text-center">
-        <h4 class="mb-4" style="color: white;">Chalet Gérardmer.</h4>
+        <h4 class="mb-3" style="color: white; font-family: 'Playfair Display', serif;">Chalet Gérardmer.</h4>
+
+        <p class="text-white-50 mb-4">
+            <i class="bi bi-geo-alt-fill me-2" style="color: var(--vosges-bois);"></i>
+            123 Chemin des Sapins, 88400 Gérardmer, France
+        </p>
+
+        <div class="mb-4 d-flex flex-column flex-md-row justify-content-center gap-3 gap-md-4">
+            <a href="{{ path('app_reglement') }}" class="text-white-50 text-decoration-none" style="font-size: 0.95rem;">Règlement intérieur</a>
+            <a href="{{ path('app_conditions') }}" class="text-white-50 text-decoration-none" style="font-size: 0.95rem;">Conditions d'utilisation</a>
+            <a href="{{ path('app_cookies') }}" class="text-white-50 text-decoration-none" style="font-size: 0.95rem;">Politique des cookies</a>
+        </div>
+
         <small class="text-white-50">Copyright &copy; {{ 'now'|date('Y') }} - Projet TFE EAFC</small>
     </div>
 </footer>
+
+<!-- BANDEAU COOKIES -->
+<div id="cookie-banner" class="fixed-bottom p-3 shadow-lg" style="background-color: white; border-top: 4px solid var(--vosges-sapin); display: none; z-index: 1050;">
+    <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div class="text-muted" style="font-size: 0.9rem;">
+            <i class="bi bi-cookie me-2" style="color: var(--vosges-bois); font-size: 1.2rem;"></i>
+            Ce site utilise des cookies techniques nécessaires à son bon fonctionnement (comme la mémorisation de votre session) et pour vous offrir la meilleure expérience.
+            <a href="{{ path('app_cookies') }}" style="color: var(--vosges-sapin); text-decoration: underline;">En savoir plus</a>.
+        </div>
+        <div class="d-flex gap-2 shrink-0">
+            <button id="accept-cookies" class="btn btn-sm text-white fw-bold px-4" style="background-color: var(--vosges-sapin);">J'ai compris</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (!localStorage.getItem("cookies_accepted")) {
+            document.getElementById("cookie-banner").style.display = "block";
+        }
+
+        document.getElementById("accept-cookies").addEventListener("click", function() {
+            localStorage.setItem("cookies_accepted", "true");
+            document.getElementById("cookie-banner").style.display = "none";
+        });
+    });
+</script>
 
 </body>
 </html>

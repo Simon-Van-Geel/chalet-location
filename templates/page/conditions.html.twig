@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Conditions d'utilisation | Chalet Gérardmer{% endblock %}
+
+{% block body %}
+    <div class="bg-light py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{{ path('app_home') }}" style="color: var(--vosges-bois);">Accueil</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Conditions d'utilisation</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 bg-white p-4 p-md-5 rounded shadow-sm border" style="color: var(--vosges-roche);">
+
+                <div class="text-center mb-5">
+                    <h1 class="display-6 fw-bold" style="color: var(--vosges-sapin); font-family: 'Playfair Display', serif;">
+                        Conditions Générales
+                    </h1>
+                    <hr style="border-color: var(--vosges-bois); opacity: 0.3; width: 100px; margin: 1.5rem auto;">
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-info-circle me-2"></i> 1. Objet du site</h4>
+                    <p>Ce site a pour but de présenter le Chalet Gérardmer et de permettre aux utilisateurs de vérifier les disponibilités et de réserver leur séjour en ligne.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-credit-card me-2"></i> 2. Réservation et Paiement</h4>
+                    <p>La réservation n'est confirmée qu'après la réception du paiement de l'acompte (ou de la totalité selon les dates). Les paiements sont sécurisés et traités par notre partenaire bancaire (Stripe).</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-calendar-x me-2"></i> 3. Annulation</h4>
+                    <p>En cas d'annulation de votre part, les conditions de remboursement dépendent de la date d'annulation par rapport à la date de début du séjour. L'acompte de 30% est généralement non remboursable en cas d'annulation tardive.</p>
+                </div>
+
+                <div class="mb-4">
+                    <h4 style="color: var(--vosges-bois);"><i class="bi bi-shield-exclamation me-2"></i> 4. Responsabilité</h4>
+                    <p>Nous nous efforçons de garder le site à jour. Toutefois, nous déclinons toute responsabilité en cas de problème technique ou d'interruption temporaire du site indépendants de notre volonté.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endblock %}

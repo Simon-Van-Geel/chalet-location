@@ -1,12 +1,12 @@
 <?php
 
-namespace App\DataFixtures;
+namespace App\Entity;
 
-use App\Entity\User;
-use App\Entity\Floor; // N'oublie pas cet import !
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+// N'oublie pas cet import !
 
 class AppFixtures extends Fixture
 {

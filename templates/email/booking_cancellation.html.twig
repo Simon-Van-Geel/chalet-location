@@ -1,0 +1,19 @@
+{% extends 'email/layout.html.twig' %}
+
+{% block email_title %}Annulation de votre réservation{% endblock %}
+
+{% block email_body %}
+    <h2 style="color: #d9534f; border-bottom: 1px solid #9c6f44; padding-bottom: 10px;">
+        Bonjour {{ user.firstName }},
+    </h2>
+
+    <p>Nous vous informons que votre réservation prévue du <strong>{{ booking.startDate|date('d/m/Y') }}</strong> au <strong>{{ booking.endDate|date('d/m/Y') }}</strong> a été annulée par l'administration.</p>
+
+    <div style="background-color: #f9f9f9; border-left: 4px solid #d9534f; padding: 15px; margin: 20px 0;">
+        <p style="margin: 0;"><strong>Motif de l'annulation :</strong><br> {{ reason }}</p>
+    </div>
+
+    <p>Si un paiement ou un acompte a été effectué, <strong>le remboursement a été initié automatiquement</strong> sur le moyen de paiement utilisé lors de la réservation. Le délai bancaire de traitement est généralement de 5 à 10 jours ouvrés.</p>
+
+    <p>Nous restons à votre entière disposition pour toute question.</p>
+{% endblock %}

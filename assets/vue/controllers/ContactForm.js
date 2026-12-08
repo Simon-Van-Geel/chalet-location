@@ -64,17 +64,25 @@ export default defineComponent({
 
                 <div class="mb-3">
                     <label class="form-label fw-bold">Votre adresse email</label>
-                    <input type="email" class="form-control" v-model="email" required placeholder="jean.dupont@email.com">
+                    <input type="email" class="form-control" v-model="email" required placeholder="Votre email">
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label fw-bold">Sujet</label>
-                    <input type="text" class="form-control" v-model="subject" required placeholder="Question sur les équipements">
+                    <input type="text" class="form-control" v-model="subject" required placeholder="Votre question">
                 </div>
 
                 <div class="mb-4">
                     <label class="form-label fw-bold">Votre message</label>
-                    <textarea class="form-control" v-model="content" rows="5" required placeholder="Écrivez votre message ici..."></textarea>
+                    <!-- NOUVEAU : Ajout du maxlength="1000" -->
+                    <textarea class="form-control" v-model="content" rows="5" maxlength="1000" required placeholder="Écrivez votre message ici..."></textarea>
+
+                    <!-- NOUVEAU : Compteur de caractères -->
+                    <div class="text-end mt-1">
+                        <small :class="content.length >= 1000 ? 'text-danger fw-bold' : 'text-muted'" style="font-size: 0.8rem;">
+                            {{ content.length }} / 1000 caractères
+                        </small>
+                    </div>
                 </div>
 
                 <div v-if="statusMessage" :class="['alert', isError ? 'alert-danger' : 'alert-success']" role="alert">

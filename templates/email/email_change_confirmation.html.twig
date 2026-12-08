@@ -1,0 +1,27 @@
+{# templates/email/email_change_confirmation.html.twig #}
+{% extends 'email/layout.html.twig' %}
+
+{% block email_title %}Confirmation de changement d'email{% endblock %}
+
+{% block email_body %}
+    <h2 style="color: #223a2c; border-bottom: 1px solid #9c6f44; padding-bottom: 10px;">
+        Bonjour {{ user.firstName }},
+    </h2>
+
+    <p>Vous avez récemment demandé à modifier l'adresse email associée à votre compte sur le site du Chalet Gérardmer.</p>
+
+    <p>Pour des raisons de sécurité, nous devons nous assurer que cette nouvelle adresse vous appartient bien. Veuillez la confirmer en cliquant sur le bouton ci-dessous :</p>
+
+    <div style="text-align: center; margin-top: 30px; margin-bottom: 30px;">
+        <a href="{{ verificationUrl }}" class="btn-vosges" style="background-color: #9c6f44; color: #ffffff; text-decoration: none; padding: 14px 30px; border-radius: 6px; font-size: 16px; font-weight: bold; display: inline-block;">
+            Confirmer ma nouvelle adresse
+        </a>
+    </div>
+
+    <p style="font-size: 14px; color: #777777; border-top: 1px dashed #cccccc; padding-top: 15px;">
+        <em>Si vous n'êtes pas à l'origine de cette demande, veuillez ignorer cet email et vérifier la sécurité de votre compte.</em><br>
+        <br>
+        <em>Lien direct :</em><br>
+        <a href="{{ verificationUrl }}" style="color: #9c6f44; word-break: break-all;">{{ verificationUrl }}</a>
+    </p>
+{% endblock %}
